@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Advocacia Previdenciária de Leticia Blumck | Garanta sua Aposentadoria</title>
+    <title>Advocacia Previdenciária de Leticia Blumck | Garanta seu Benefício</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -32,7 +32,17 @@
             </nav>
             <div class="lg:hidden flex items-center gap-4">
                 <a href="#agendamento" class="primary-button text-body px-5 py-2.5">Agendar</a>
-                <button class="text-navy text-2xl p-2 hover:text-navyLight transition-colors"><i class="fas fa-bars"></i></button>
+                <button id="mobileMenuToggle" class="text-navy text-2xl p-2 hover:text-navyLight transition-colors" aria-label="Toggle menu">
+                    <i class="fas fa-bars" id="menuIcon"></i>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="lg:hidden hidden bg-cream border-t border-creamDark transition-all duration-300">
+            <div class="container mx-auto px-8 py-6 flex flex-col space-y-4">
+                <a href="#inicio" class="text-navy font-semibold text-body py-3 border-b border-creamDark/50 hover:text-gold transition-colors" onclick="closeMobileMenu()">Início</a>
+                <a href="#servicos" class="text-navy font-semibold text-body py-3 border-b border-creamDark/50 hover:text-gold transition-colors" onclick="closeMobileMenu()">Especialidades</a>
+                <a href="#agendamento" class="primary-button mt-4 text-center" onclick="closeMobileMenu()">Agendar Consulta</a>
             </div>
         </div>
     </header>
@@ -47,7 +57,7 @@
                         Todos os benefícios do INSS
                     </div>
                     <h1 class="text-display-lg lg:text-display-xl font-serif font-normal mb-6">
-                        Especialistas em <span class="text-gold italic">Direito Previdenciário</span>.
+                        Especialistas em <span class="text-gold italic">Direito Previdenciário</span>
                     </h1>
                     <p class="text-body lg:text-lg text-cream/80 mb-10 max-w-2xl">
                         Teve seu benefício negado, sofreu um acidente ou quer garantir sua aposentadoria? Garantimos o benefício que você merece.
@@ -87,8 +97,6 @@
                             </div>
                         </div>
                         <div class="pt-8 border-t border-creamDark text-center block group">
-                            <p class="text-gold font-semibold text-label-caps mb-2">Próxima Vaga</p>
-                            <p class="text-navy font-normal text-display-md mb-6">Hoje, às 14:30</p>
                             <a href="#agendamento" class="inline-flex items-center gap-2 primary-button px-8 py-3">
                                 <i class="far fa-calendar-check"></i> Agendar Agora
                             </a>
@@ -338,7 +346,7 @@
                         <span class="text-gold font-semibold text-label-caps mb-4 block">Contato</span>
                         <h2 class="text-display-md lg:text-display-lg font-serif font-normal text-navy mb-6">Reserve seu atendimento</h2>
                         <p class="text-textMid text-body mb-10">
-                            Escolha o assunto e confirme seu atendimento com um advogado especialista. Atendimento presencial ou online.
+                            Escolha o assunto e confirme seu atendimento com a equipe da Dr. Leticia Blumck. Atendimento presencial ou online.
                         </p>
                         
                         <div class="space-y-8">
@@ -529,9 +537,8 @@
                         Advocacia previdenciária especializada, com atendimento humanizado e atuação em todo o Brasil.
                     </p>
                     <div class="flex space-x-4">
-                        <a href="#" class="w-12 h-12 bg-cream/5 rounded-md flex items-center justify-center hover:bg-gold transition-all duration-300 hover:scale-105"><i class="fab fa-instagram text-xl"></i></a>
-                        <a href="#" class="w-12 h-12 bg-cream/5 rounded-md flex items-center justify-center hover:bg-gold transition-all duration-300 hover:scale-105"><i class="fab fa-facebook-f text-xl"></i></a>
-                        <a href="#" class="w-12 h-12 bg-cream/5 rounded-md flex items-center justify-center hover:bg-gold transition-all duration-300 hover:scale-105"><i class="fab fa-linkedin-in text-xl"></i></a>
+                        <a href="https://www.instagram.com/leticiablumck/" class="w-12 h-12 bg-cream/5 rounded-md flex items-center justify-center hover:bg-gold transition-all duration-300 hover:scale-105"><i class="fab fa-instagram text-xl"></i></a>
+                        <a href="https://www.facebook.com/leticia.blumck" class="w-12 h-12 bg-cream/5 rounded-md flex items-center justify-center hover:bg-gold transition-all duration-300 hover:scale-105"><i class="fab fa-facebook-f text-xl"></i></a>
                     </div>
                 </div>
                 <div>
@@ -558,14 +565,14 @@
                 </div>
             </div>
             <div class="border-t border-cream/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-textLight text-body-sm">
-                <p>&copy; 2026 Blumck Advocacia. Todos os direitos reservados. OAB/ES 000.000</p>
-                <p>Desenvolvido com foco em acessibilidade.</p>
+                <p>&copy; 2026 Blumck Advocacia. Todos os direitos reservados. OAB-GO 58.619</p>
+                <p>Desenvolvido com foco em Resultados | Zentry Media.</p>
             </div>
         </div>
     </footer>
 
     <!-- WhatsApp Floating Button -->
-    <a href="https://wa.me/5562982370184" class="fixed bottom-8 right-8 bg-[#25d366] text-white p-5 rounded-full shadow-2xl hover:scale-110 transition-all duration-300 z-50 flex items-center justify-center">
+    <a href="https://wa.me/5562982370184" class="fixed bottom-8 right-8 bg-[#25d366] text-white p-5 rounded-full shadow-2xl hover:scale-110 transition-all duration-300 z-50 flex items-center justify-center animate-bounce-whatsapp">
         <i class="fab fa-whatsapp text-4xl"></i>
     </a>
 

@@ -49,8 +49,36 @@ tailwind.config = {
   }
 };
 
-// Card animation observer
+// Mobile menu functions
+let mobileMenu, menuIcon;
+
+function toggleMobileMenu() {
+  mobileMenu.classList.toggle('hidden');
+  if (menuIcon.classList.contains('fa-bars')) {
+    menuIcon.classList.remove('fa-bars');
+    menuIcon.classList.add('fa-times');
+  } else {
+    menuIcon.classList.remove('fa-times');
+    menuIcon.classList.add('fa-bars');
+  }
+}
+
+function closeMobileMenu() {
+  mobileMenu.classList.add('hidden');
+  menuIcon.classList.remove('fa-times');
+  menuIcon.classList.add('fa-bars');
+}
+
 document.addEventListener('DOMContentLoaded', function() {
+  const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+  mobileMenu = document.getElementById('mobileMenu');
+  menuIcon = document.getElementById('menuIcon');
+
+  if (mobileMenuToggle) {
+    mobileMenuToggle.addEventListener('click', toggleMobileMenu);
+  }
+
+  // Card animation observer
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
