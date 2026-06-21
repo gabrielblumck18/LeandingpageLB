@@ -6,262 +6,318 @@
     <title>Advocacia Previdenciária de Leticia Blumck | Garanta sua Aposentadoria</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
     <link rel="automacao" href="Workflowleticia.json">
     <link rel="agendamento" href="n8n-integration.js">
-   <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        primary: '#0f172a', // Slate 900
-                        secondary: '#b45309', // Amber 700
-                        accent: '#f8fafc', // Slate 50
-                        gold: '#d97706', // Amber 600
-                    },
-                    fontFamily: {
-                        serif: ['Merriweather', 'serif'],
-                        sans: ['Montserrat', 'sans-serif'],
-                    },
-                    animation: {
-                        'fade-in-up': 'fadeInUp 0.6s ease-out forwards',
-                        'float': 'float 3s ease-in-out infinite',
-                    },
-                    keyframes: {
-                        fadeInUp: {
-                            '0%': { opacity: '0', transform: 'translateY(20px)' },
-                            '100%': { opacity: '1', transform: 'translateY(0)' },
-                        },
-                        float: {
-                            '0%, 100%': { transform: 'translateY(0)' },
-                            '50%': { transform: 'translateY(-10px)' },
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        .hero-bg {
-            background: linear-gradient(rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.8)), url('https://images.unsplash.com/photo-1450101499163-c8848c66ca85?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
-            background-size: cover;
-            background-position: center;
-        }
-        .dark .hero-bg {
-            background: linear-gradient(rgba(2, 6, 23, 0.9), rgba(2, 6, 23, 0.9)), url('https://images.unsplash.com/photo-1450101499163-c8848c66ca85?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
-        }
-        .card-animated {
-            opacity: 0;
-            transform: translateY(20px);
-            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .card-animated.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    </style>
-    <script>
-        // Check for saved theme
-        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-            document.documentElement.classList.add('dark')
-        } else {
-            document.documentElement.classList.remove('dark')
-        }
-    </script>
+    <link rel="stylesheet" href="styles.css">
 </head>
-<body class="font-sans text-slate-900 bg-white dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300">
+<body class="font-sans text-textDark bg-cream transition-all duration-500 antialiased">
 
     <!-- Header -->
-    <header class="fixed w-full z-50 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md shadow-md border-b border-slate-100 dark:border-slate-800">
-        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
-            <div class="flex items-center space-x-3">
-                <div class="bg-primary dark:bg-secondary p-2 rounded-lg">
-                    <i class="fas fa-landmark text-white text-2xl"></i>
-                </div>
-                <div>
-                    <span class="block text-primary dark:text-white font-serif font-bold text-lg leading-tight">Blumck Advocacia</span>
-                    <span class="block text-secondary dark:text-gold font-bold text-[10px] uppercase tracking-widest">Escritório de Advocacia</span>
-                </div>
-            </div>
-            <nav class="hidden lg:flex space-x-8 font-semibold text-primary dark:text-slate-200 items-center">
-                <a href="#inicio" class="hover:text-secondary dark:hover:text-gold transition">Início</a>
-                <a href="#servicos" class="hover:text-secondary dark:hover:text-gold transition">Especialidades</a>
-                <a href="#agendamento" class="bg-secondary text-white px-8 py-2.5 rounded-xl hover:bg-gold transition shadow-lg font-bold tracking-tight">Agendar Consulta <i class="far fa-calendar-alt ml-1"></i></a>
-                
-                <!-- Dark Mode Toggle Desktop -->
-                <button id="theme-toggle" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
-                    <i id="theme-toggle-dark-icon" class="fas fa-moon hidden"></i>
-                    <i id="theme-toggle-light-icon" class="fas fa-sun hidden"></i>
-                </button>
+    <header class="fixed w-full z-50 bg-cream/90 backdrop-blur-xl border-b border-creamDark transition-all duration-300">
+        <div class="container mx-auto px-8 py-5 flex justify-between items-center">
+            <a href="#inicio" class="flex items-center space-x-4 group">
+                <img src="Logo_site.png" alt="Blumck Advocacia" class="h-16 w-auto">
+            </a>
+            <nav class="hidden lg:flex space-x-8 font-semibold text-navy items-center text-body">
+                <a href="#inicio" class="relative group">
+                    <span>Início</span>
+                    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gold group-hover:w-full transition-all duration-300"></span>
+                </a>
+                <a href="#servicos" class="relative group">
+                    <span>Especialidades</span>
+                    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gold group-hover:w-full transition-all duration-300"></span>
+                </a>
+                <a href="#agendamento" class="primary-button">Agendar Consulta</a>
             </nav>
             <div class="lg:hidden flex items-center gap-4">
-                <!-- Dark Mode Toggle Mobile -->
-                <button id="theme-toggle-mobile" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">
-                    <i id="theme-toggle-dark-icon-mobile" class="fas fa-moon hidden"></i>
-                    <i id="theme-toggle-light-icon-mobile" class="fas fa-sun hidden"></i>
-                </button>
-                <a href="#agendamento" class="bg-secondary text-white px-4 py-1.5 rounded-lg text-sm font-bold shadow-sm">Agendar</a>
-                <button class="text-primary dark:text-white text-2xl"><i class="fas fa-bars"></i></button>
+                <a href="#agendamento" class="primary-button text-body px-5 py-2.5">Agendar</a>
+                <button class="text-navy text-2xl p-2 hover:text-navyLight transition-colors"><i class="fas fa-bars"></i></button>
             </div>
         </div>
     </header>
 
     <!-- Hero Section -->
-    <section id="inicio" class="hero-bg min-h-screen flex items-center pt-24">
-        <div class="container mx-auto px-4">
-            <div class="grid lg:grid-cols-2 gap-12 items-center">
-                <div class="text-white animate-fade-in-up">
-                    <span class="inline-block bg-secondary text-white px-4 py-1 rounded-full text-sm font-bold mb-6 tracking-wide">Especialistas em INSS</span>
-                    <h1 class="text-4xl md:text-6xl font-serif font-bold mb-6 leading-tight">
-                        Especialistas em <span class="text-secondary dark:text-gold italic">Auxílio-Acidente</span> e sua Aposentadoria.
+    <section id="inicio" class="hero-bg min-h-screen flex items-center pt-28 pb-16">
+        <div class="container mx-auto px-8">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="text-cream animate-fade-in-up">
+                    <div class="inline-flex items-center gap-3 bg-gold/10 border border-gold/30 text-gold px-4 py-2 rounded-md text-label-caps mb-8">
+                        <i class="fas fa-check-circle"></i>
+                        Todos os benefícios do INSS
+                    </div>
+                    <h1 class="text-display-lg lg:text-display-xl font-serif font-normal mb-6">
+                        Especialistas em <span class="text-gold italic">Direito Previdenciário</span>.
                     </h1>
-                    <p class="text-xl text-slate-300 mb-8 leading-relaxed max-w-xl">
-                        Sofreu um acidente ou tem uma sequela que reduziu sua capacidade de trabalho? Você pode ter direito ao Auxílio-Acidente e continuar trabalhando. Garantimos o benefício que você merece.
+                    <p class="text-body lg:text-lg text-cream/80 mb-10 max-w-2xl">
+                        Teve seu benefício negado, sofreu um acidente ou quer garantir sua aposentadoria? Garantimos o benefício que você merece.
                     </p>
-                    <div class="flex flex-col sm:flex-row gap-4">
-                        <a href="#agendamento" class="bg-secondary text-white px-8 py-4 rounded-lg font-bold text-lg hover:bg-gold transition shadow-xl text-center flex items-center justify-center gap-3 hover:scale-105 transform duration-200">
+                    <div class="flex flex-col sm:flex-row gap-5">
+                        <a href="#agendamento" class="primary-button text-body lg:text-lg py-4 px-10 flex items-center justify-center gap-3">
                             <i class="far fa-calendar-check"></i> Marcar Atendimento
                         </a>
-                        <a href="#servicos" class="bg-white/10 backdrop-blur-sm border border-white/20 text-white px-8 py-4 rounded-lg font-bold text-lg hover:bg-white/20 transition text-center hover:scale-105 transform duration-200">
-                            Nossos Serviços
+                        <a href="#servicos" class="secondary-button text-body lg:text-lg py-4 px-10">
+                            Nossas Especialidades
                         </a>
                     </div>
                 </div>
                 <div class="hidden lg:block relative animate-float">
-                    <div class="bg-white dark:bg-slate-900 p-8 rounded-2xl shadow-2xl relative z-10 border border-slate-100 dark:border-slate-800">
-                        <div class="flex items-center gap-4 mb-6">
-                            <div class="w-12 h-12 bg-secondary/10 dark:bg-gold/20 rounded-full flex items-center justify-center">
-                                <i class="fas fa-user-check text-secondary dark:text-gold text-xl"></i>
+                    <div class="bg-white p-10 rounded-lg shadow-2xl relative z-10 border border-creamDark">
+                        <div class="flex items-center gap-5 mb-8">
+                            <div class="w-16 h-16 bg-goldPale rounded-md flex items-center justify-center">
+                                <i class="fas fa-user-check text-gold text-2xl"></i>
                             </div>
                             <div>
-                                <h3 class="font-bold text-primary dark:text-white">Atendimento Humanizado</h3>
-                                <p class="text-sm text-slate-500 dark:text-slate-400">Focado na sua necessidade real.</p>
+                                <h3 class="font-semibold text-navy text-display-sm">Atendimento Humanizado</h3>
+                                <p class="text-textMid text-body-sm">Focado na sua necessidade real.</p>
                             </div>
                         </div>
-                        <div class="space-y-4">
-                            <div class="flex justify-between items-center p-3 bg-slate-50 dark:bg-slate-800 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 transition cursor-default">
-                                <span class="text-slate-700 dark:text-slate-200 font-medium">Auxílio-Acidente</span>
-                                <i class="fas fa-chevron-right text-slate-300 dark:text-slate-600"></i>
+                        <div class="space-y-3 mb-10">
+                            <div class="flex justify-between items-center p-4 bg-cream rounded-md hover:bg-goldPale transition-all duration-300 cursor-pointer group">
+                                <span class="text-textDark font-medium text-body">Auxílio-Acidente</span>
+                                <i class="fas fa-chevron-right text-textLight group-hover:translate-x-1 transition-transform"></i>
                             </div>
-                            <div class="flex justify-between items-center p-3 bg-slate-50 dark:bg-slate-800 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 transition cursor-default">
-                                <span class="text-slate-700 dark:text-slate-200 font-medium">Aposentadoria por Idade</span>
-                                <i class="fas fa-chevron-right text-slate-300 dark:text-slate-600"></i>
+                            <div class="flex justify-between items-center p-4 bg-cream rounded-md hover:bg-goldPale transition-all duration-300 cursor-pointer group">
+                                <span class="text-textDark font-medium text-body">Aposentadoria</span>
+                                <i class="fas fa-chevron-right text-textLight group-hover:translate-x-1 transition-transform"></i>
                             </div>
-                            <div class="flex justify-between items-center p-3 bg-slate-50 dark:bg-slate-800 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 transition cursor-default">
-                                <span class="text-slate-700 dark:text-slate-200 font-medium">BPC / LOAS</span>
-                                <i class="fas fa-chevron-right text-slate-300 dark:text-slate-600"></i>
+                            <div class="flex justify-between items-center p-4 bg-cream rounded-md hover:bg-goldPale transition-all duration-300 cursor-pointer group">
+                                <span class="text-textDark font-medium text-body">Revisão de Benefício</span>
+                                <i class="fas fa-chevron-right text-textLight group-hover:translate-x-1 transition-transform"></i>
                             </div>
                         </div>
-                        <a href="#agendamento" class="mt-8 pt-6 border-t border-slate-100 dark:border-slate-800 text-center block group">
-                            <p class="text-secondary dark:text-gold font-bold text-lg mb-2">Próxima Vaga Disponível:</p>
-                            <p class="text-primary dark:text-white font-bold text-2xl mb-4">Hoje, às 14:30</p>
-                            <span class="inline-flex items-center gap-2 bg-primary dark:bg-secondary text-white px-8 py-3 rounded-xl font-bold group-hover:bg-secondary dark:group-hover:bg-gold transition shadow-lg">
+                        <div class="pt-8 border-t border-creamDark text-center block group">
+                            <p class="text-gold font-semibold text-label-caps mb-2">Próxima Vaga</p>
+                            <p class="text-navy font-normal text-display-md mb-6">Hoje, às 14:30</p>
+                            <a href="#agendamento" class="inline-flex items-center gap-2 primary-button px-8 py-3">
                                 <i class="far fa-calendar-check"></i> Agendar Agora
-                            </span>
-                        </a>
+                            </a>
+                        </div>
                     </div>
-                    <!-- Decorative element -->
-                    <div class="absolute -top-10 -right-10 w-64 h-64 bg-secondary/20 dark:bg-gold/10 rounded-full blur-3xl -z-0"></div>
+                    <!-- Decorative elements -->
+                    <div class="absolute -top-16 -right-16 w-80 h-80 bg-gold/20 rounded-full blur-3xl -z-0"></div>
+                    <div class="absolute -bottom-8 -left-8 w-20 h-20 bg-navy/10 rounded-full blur-xl -z-0"></div>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Trust Badges -->
-    <section class="bg-accent dark:bg-slate-900 py-8 border-b border-slate-200 dark:border-slate-800">
-        <div class="container mx-auto px-4">
-            <div class="flex flex-wrap justify-center gap-8 md:gap-16 opacity-60 dark:opacity-80 grayscale hover:grayscale-0 transition duration-500 text-primary dark:text-slate-300">
-                <div class="flex items-center gap-2"><i class="fas fa-shield-halved text-2xl"></i> <span class="font-bold">Segurança Jurídica</span></div>
-                <div class="flex items-center gap-2"><i class="fas fa-award text-2xl"></i> <span class="font-bold">Especialistas OAB</span></div>
-                <div class="flex items-center gap-2"><i class="fas fa-handshake text-2xl"></i> <span class="font-bold">Atendimento Transparente</span></div>
-                <div class="flex items-center gap-2"><i class="fas fa-gavel text-2xl"></i> <span class="font-bold">Alta Taxa de Sucesso</span></div>
+    <section class="bg-creamDark py-8 border-t separator-default border-b separator-default">
+        <div class="container mx-auto px-8">
+            <div class="flex flex-wrap justify-center gap-8 md:gap-16 text-navy opacity-90">
+                <div class="flex items-center gap-2 text-center flex-col md:flex-row">
+                    <i class="fas fa-shield-halved text-3xl text-gold"></i>
+                    <span class="font-semibold text-body">Segurança Jurídica</span>
+                </div>
+                <div class="flex items-center gap-2 text-center flex-col md:flex-row">
+                    <i class="fas fa-award text-3xl text-gold"></i>
+                    <span class="font-semibold text-body">Especialistas OAB</span>
+                </div>
+                <div class="flex items-center gap-2 text-center flex-col md:flex-row">
+                    <i class="fas fa-handshake text-3xl text-gold"></i>
+                    <span class="font-semibold text-body">Atendimento Transparente</span>
+                </div>
+                <div class="flex items-center gap-2 text-center flex-col md:flex-row">
+                    <i class="fas fa-gavel text-3xl text-gold"></i>
+                    <span class="font-semibold text-body">Alta Taxa de Sucesso</span>
+                </div>
             </div>
         </div>
     </section>
 
     <!-- Services Section -->
-    <section id="servicos" class="py-24 bg-white dark:bg-slate-950">
-        <div class="container mx-auto px-4">
+    <section id="servicos" class="py-16 bg-cream">
+        <div class="container mx-auto px-8">
             <div class="text-center mb-16">
-                <h2 class="text-3xl md:text-5xl font-serif font-bold text-primary dark:text-white mb-4">Nossas Especialidades</h2>
-                <div class="w-20 h-1.5 bg-secondary dark:bg-gold mx-auto mb-6 rounded-full"></div>
-                <p class="text-slate-500 dark:text-slate-400 max-w-2xl mx-auto text-lg italic">"Cuidamos do seu passado para que você tenha um futuro tranquilo."</p>
+                <span class="text-gold font-semibold text-label-caps mb-4 block">Especialidades</span>
+                <h2 class="text-display-md lg:text-display-lg font-serif font-normal text-navy mb-6">O que podemos fazer por você</h2>
+                <p class="text-textMid text-body max-w-2xl mx-auto">Especialistas em transformar direitos previdenciários em benefícios reais.</p>
             </div>
 
             <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
                 <!-- Service 1 -->
-                <div class="card-animated p-8 rounded-2xl border-2 border-secondary dark:border-gold bg-white dark:bg-slate-900 shadow-xl transform scale-105 z-10 hover:shadow-secondary/20 dark:hover:shadow-gold/20 transition-all duration-300">
-                    <div class="w-14 h-14 bg-secondary dark:bg-gold text-white rounded-xl flex items-center justify-center mb-6 text-2xl">
+                <div class="card-animated p-8 rounded-lg border-2 border-gold bg-white shadow-xl relative overflow-hidden group transition-all duration-500 card-accent-border">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-gold/5 rounded-bl-full -z-0 group-hover:bg-gold/10 transition-colors"></div>
+                    <div class="w-16 h-16 bg-gold text-cream rounded-md flex items-center justify-center mb-6 text-2xl">
                         <i class="fas fa-user-injured"></i>
                     </div>
-                    <div class="inline-block bg-secondary dark:bg-gold text-white text-[10px] px-2 py-0.5 rounded-full mb-3 font-bold uppercase tracking-tighter">Mais Procurado</div>
-                    <h3 class="text-xl font-bold text-primary dark:text-white mb-4">Auxílio-Acidente</h3>
-                    <p class="text-slate-600 dark:text-slate-400 mb-6">Receba uma indenização mensal vitalícia se você ficou com sequelas que reduzem sua capacidade de trabalho.</p>
-                    <ul class="space-y-2 text-sm text-slate-500 dark:text-slate-400">
-                        <li><i class="fas fa-check text-secondary dark:text-gold mr-2"></i>Sequelas de acidentes de qualquer natureza</li>
-                        <li><i class="fas fa-check text-secondary dark:text-gold mr-2"></i>Pode continuar trabalhando normalmente</li>
-                        <li><i class="fas fa-check text-secondary dark:text-gold mr-2"></i>Receba os valores atrasados dos últimos 5 anos</li>
+                    <div class="inline-block bg-gold/10 text-gold text-label-caps px-3 py-1 rounded-md mb-4">Mais Procurado</div>
+                    <h3 class="text-display-sm font-semibold text-navy mb-5">Auxílio-Acidente</h3>
+                    <p class="text-textMid mb-6 text-body">Receba uma indenização mensal vitalícia se você ficou com sequelas que reduzem sua capacidade de trabalho.</p>
+                    <ul class="space-y-2 text-body-sm text-textMid">
+                        <li class="flex items-start gap-2"><i class="fas fa-check text-gold mt-1"></i>Sequelas de acidentes de qualquer natureza</li>
+                        <li class="flex items-start gap-2"><i class="fas fa-check text-gold mt-1"></i>Pode continuar trabalhando normalmente</li>
+                        <li class="flex items-start gap-2"><i class="fas fa-check text-gold mt-1"></i>Possibilidade de receber valores retroativos</li>
                     </ul>
                 </div>
                 <!-- Service 2 -->
-                <div class="card-animated p-8 rounded-2xl border border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-secondary dark:hover:border-gold transition shadow-sm hover:shadow-xl group">
-                    <div class="w-14 h-14 bg-primary dark:bg-slate-800 text-white group-hover:bg-secondary dark:group-hover:bg-gold rounded-xl flex items-center justify-center mb-6 text-2xl transition-colors">
-                        <i class="fas fa-users"></i>
+                <div class="card-animated p-8 rounded-lg border border-creamDark bg-white hover:border-gold transition-all duration-500 shadow-sm hover:shadow-xl group">
+                    <div class="w-16 h-16 bg-navy text-cream group-hover:bg-navyLight rounded-md flex items-center justify-center mb-6 text-2xl transition-colors">
+                        <i class="fas fa-notes-medical"></i>
                     </div>
-                    <h3 class="text-xl font-bold text-primary dark:text-white mb-4">Aposentadoria por Idade</h3>
-                    <p class="text-slate-600 dark:text-slate-400 mb-6">Planejamento completo para quem busca se aposentar com a melhor regra de transição possível.</p>
-                    <ul class="space-y-2 text-sm text-slate-500 dark:text-slate-400">
-                        <li><i class="fas fa-check text-secondary dark:text-gold mr-2"></i>Análise de tempo de contribuição</li>
-                        <li><i class="fas fa-check text-secondary dark:text-gold mr-2"></i>Cálculo de valores futuros</li>
+                    <h3 class="text-display-sm font-semibold text-navy mb-5">Auxílio-Doença</h3>
+                    <p class="text-textMid mb-6 text-body">Garanta sua renda enquanto está impossibilitado de trabalhar por motivo de doença ou lesão.</p>
+                    <ul class="space-y-2 text-body-sm text-textMid">
+                        <li class="flex items-start gap-2"><i class="fas fa-check text-gold mt-1"></i>Doenças, cirurgias e recuperações</li>
+                        <li class="flex items-start gap-2"><i class="fas fa-check text-gold mt-1"></i>Afastamento temporário do trabalho</li>
+                        <li class="flex items-start gap-2"><i class="fas fa-check text-gold mt-1"></i>Possibilidade de receber valores retroativos</li>
                     </ul>
                 </div>
                 <!-- Service 3 -->
-                <div class="card-animated p-8 rounded-2xl border border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-secondary dark:hover:border-gold transition shadow-sm hover:shadow-xl group">
-                    <div class="w-14 h-14 bg-primary dark:bg-slate-800 text-white group-hover:bg-secondary dark:group-hover:bg-gold rounded-xl flex items-center justify-center mb-6 text-2xl transition-colors">
-                        <i class="fas fa-hand-holding-heart"></i>
+                <div class="card-animated p-8 rounded-lg border border-creamDark bg-white hover:border-gold transition-all duration-500 shadow-sm hover:shadow-xl group">
+                    <div class="w-16 h-16 bg-navy text-cream group-hover:bg-navyLight rounded-md flex items-center justify-center mb-6 text-2xl transition-colors">
+                        <i class="fas fa-city"></i>
                     </div>
-                    <h3 class="text-xl font-bold text-primary dark:text-white mb-4">BPC / LOAS</h3>
-                    <p class="text-slate-600 dark:text-slate-400 mb-6">Assistência jurídica para idosos e pessoas com deficiência em situação de vulnerabilidade.</p>
-                    <ul class="space-y-2 text-sm text-slate-500 dark:text-slate-400">
-                        <li><i class="fas fa-check text-secondary dark:text-gold mr-2"></i>Comprovação de renda</li>
-                        <li><i class="fas fa-check text-secondary dark:text-gold mr-2"></i>Avaliação socioeconômica</li>
+                    <h3 class="text-display-sm font-semibold text-navy mb-5">Aposentadoria por Idade Urbana</h3>
+                    <p class="text-textMid mb-6 text-body">Planejamento completo para quem busca se aposentar com a melhor regra de transição possível.</p>
+                    <ul class="space-y-2 text-body-sm text-textMid">
+                        <li class="flex items-start gap-2"><i class="fas fa-check text-gold mt-1"></i>Análise de tempo de contribuição</li>
+                        <li class="flex items-start gap-2"><i class="fas fa-check text-gold mt-1"></i>Verificação da idade mínima exigida</li>
+                        <li class="flex items-start gap-2"><i class="fas fa-check text-gold mt-1"></i>Cálculo da melhor data para requerer</li>
                     </ul>
                 </div>
                 <!-- Service 4 -->
-                <div class="card-animated p-8 rounded-2xl border border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-secondary dark:hover:border-gold transition shadow-sm hover:shadow-xl group">
-                    <div class="w-14 h-14 bg-primary dark:bg-slate-800 text-white group-hover:bg-secondary dark:group-hover:bg-gold rounded-xl flex items-center justify-center mb-6 text-2xl transition-colors">
-                        <i class="fas fa-calculator"></i>
+                <div class="card-animated p-8 rounded-lg border border-creamDark bg-white hover:border-gold transition-all duration-500 shadow-sm hover:shadow-xl group">
+                    <div class="w-16 h-16 bg-navy text-cream group-hover:bg-navyLight rounded-md flex items-center justify-center mb-6 text-2xl transition-colors">
+                        <i class="fas fa-tractor"></i>
                     </div>
-                    <h3 class="text-xl font-bold text-primary dark:text-white mb-4">Revisão de Benefícios</h3>
-                    <p class="text-slate-600 dark:text-slate-400 mb-6">Análise detalhada para verificar se o valor que você recebe está correto ou pode ser aumentado.</p>
-                    <ul class="space-y-2 text-sm text-slate-500 dark:text-slate-400">
-                        <li><i class="fas fa-check text-secondary dark:text-gold mr-2"></i>Revisão da Vida Toda</li>
-                        <li><i class="fas fa-check text-secondary dark:text-gold mr-2"></i>Inclusão de tempo especial</li>
+                    <h3 class="text-display-sm font-semibold text-navy mb-5">Aposentadoria por Idade Rural</h3>
+                    <p class="text-textMid mb-6 text-body">Aposentadoria para trabalhadores rurais com regras específicas e documentação especializada.</p>
+                    <ul class="space-y-2 text-body-sm text-textMid">
+                        <li class="flex items-start gap-2"><i class="fas fa-check text-gold mt-1"></i>Comprovação de atividade rural</li>
+                        <li class="flex items-start gap-2"><i class="fas fa-check text-gold mt-1"></i>Análise de documentos alternativos</li>
+                        <li class="flex items-start gap-2"><i class="fas fa-check text-gold mt-1"></i>Assessoria completa no processo</li>
                     </ul>
                 </div>
                 <!-- Service 5 -->
-                <div class="card-animated p-8 rounded-2xl border border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-secondary dark:hover:border-gold transition shadow-sm hover:shadow-xl group">
-                    <div class="w-14 h-14 bg-primary dark:bg-slate-800 text-white group-hover:bg-secondary dark:group-hover:bg-gold rounded-xl flex items-center justify-center mb-6 text-2xl transition-colors">
-                        <i class="fas fa-hard-hat"></i>
+                <div class="card-animated p-8 rounded-lg border border-creamDark bg-white hover:border-gold transition-all duration-500 shadow-sm hover:shadow-xl group">
+                    <div class="w-16 h-16 bg-navy text-cream group-hover:bg-navyLight rounded-md flex items-center justify-center mb-6 text-2xl transition-colors">
+                        <i class="fas fa-history"></i>
                     </div>
-                    <h3 class="text-xl font-bold text-primary dark:text-white mb-4">Tempo Especial</h3>
-                    <p class="text-slate-600 dark:text-slate-400 mb-6">Reconhecimento de períodos trabalhados em condições insalubres ou perigosas para adiantar a aposentadoria.</p>
-                    <ul class="space-y-2 text-sm text-slate-500 dark:text-slate-400">
-                        <li><i class="fas fa-check text-secondary dark:text-gold mr-2"></i>Análise de PPP e LTCAT</li>
-                        <li><i class="fas fa-check text-secondary dark:text-gold mr-2"></i>Conversão de tempo especial</li>
+                    <h3 class="text-display-sm font-semibold text-navy mb-5">Aposentadoria por Tempo de Contribuição</h3>
+                    <p class="text-textMid mb-6 text-body">Para quem já tem longo histórico contributivo e quer garantir o melhor benefício possível.</p>
+                    <ul class="space-y-2 text-body-sm text-textMid">
+                        <li class="flex items-start gap-2"><i class="fas fa-check text-gold mt-1"></i>Análise completa do CNIS</li>
+                        <li class="flex items-start gap-2"><i class="fas fa-check text-gold mt-1"></i>Identificação de períodos não averbados</li>
+                        <li class="flex items-start gap-2"><i class="fas fa-check text-gold mt-1"></i>Cálculo da melhor data para requerer</li>
                     </ul>
                 </div>
                 <!-- Service 6 -->
-                <div class="card-animated p-8 rounded-2xl border border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-secondary dark:hover:border-gold transition shadow-sm hover:shadow-xl group">
-                    <div class="w-14 h-14 bg-primary dark:bg-slate-800 text-white group-hover:bg-secondary dark:group-hover:bg-gold rounded-xl flex items-center justify-center mb-6 text-2xl transition-colors">
+                <div class="card-animated p-8 rounded-lg border border-creamDark bg-white hover:border-gold transition-all duration-500 shadow-sm hover:shadow-xl group">
+                    <div class="w-16 h-16 bg-navy text-cream group-hover:bg-navyLight rounded-md flex items-center justify-center mb-6 text-2xl transition-colors">
+                        <i class="fas fa-hard-hat"></i>
+                    </div>
+                    <h3 class="text-display-sm font-semibold text-navy mb-5">Aposentadoria Especial</h3>
+                    <p class="text-textMid mb-6 text-body">Para trabalhadores expostos a agentes nocivos à saúde com tempo de contribuição reduzido.</p>
+                    <ul class="space-y-2 text-body-sm text-textMid">
+                        <li class="flex items-start gap-2"><i class="fas fa-check text-gold mt-1"></i>Exposição a agentes físicos, químicos e biológicos</li>
+                        <li class="flex items-start gap-2"><i class="fas fa-check text-gold mt-1"></i>Análise do PPP e laudo técnico</li>
+                        <li class="flex items-start gap-2"><i class="fas fa-check text-gold mt-1"></i>Assessoria completa no processo</li>
+                    </ul>
+                </div>
+                <!-- Service 7 -->
+                <div class="card-animated p-8 rounded-lg border border-creamDark bg-white hover:border-gold transition-all duration-500 shadow-sm hover:shadow-xl group">
+                    <div class="w-16 h-16 bg-navy text-cream group-hover:bg-navyLight rounded-md flex items-center justify-center mb-6 text-2xl transition-colors">
                         <i class="fas fa-wheelchair"></i>
                     </div>
-                    <h3 class="text-xl font-bold text-primary dark:text-white mb-4">Aposentadoria por Invalidez</h3>
-                    <p class="text-slate-600 dark:text-slate-400 mb-6">Defesa técnica para casos de incapacidade permanente e auxílio-doença negado pelo INSS.</p>
-                    <ul class="space-y-2 text-sm text-slate-500 dark:text-slate-400">
-                        <li><i class="fas fa-check text-secondary dark:text-gold mr-2"></i>Recursos administrativos</li>
-                        <li><i class="fas fa-check text-secondary dark:text-gold mr-2"></i>Acompanhamento em perícias</li>
+                    <h3 class="text-display-sm font-semibold text-navy mb-5">Aposentadoria da Pessoa com Deficiência</h3>
+                    <p class="text-textMid mb-6 text-body">Aposentadoria com tempo de contribuição reduzido para pessoas com deficiência comprovada.</p>
+                    <ul class="space-y-2 text-body-sm text-textMid">
+                        <li class="flex items-start gap-2"><i class="fas fa-check text-gold mt-1"></i>Deficiência leve, moderada ou grave</li>
+                        <li class="flex items-start gap-2"><i class="fas fa-check text-gold mt-1"></i>Tempo de contribuição reduzido</li>
+                        <li class="flex items-start gap-2"><i class="fas fa-check text-gold mt-1"></i>Assessoria completa no processo</li>
+                    </ul>
+                </div>
+                <!-- Service 8 -->
+                <div class="card-animated p-8 rounded-lg border border-creamDark bg-white hover:border-gold transition-all duration-500 shadow-sm hover:shadow-xl group">
+                    <div class="w-16 h-16 bg-navy text-cream group-hover:bg-navyLight rounded-md flex items-center justify-center mb-6 text-2xl transition-colors">
+                        <i class="fas fa-procedures"></i>
+                    </div>
+                    <h3 class="text-display-sm font-semibold text-navy mb-5">Aposentadoria por Invalidez</h3>
+                    <p class="text-textMid mb-6 text-body">Para quem está permanentemente incapacitado para qualquer atividade laborativa.</p>
+                    <ul class="space-y-2 text-body-sm text-textMid">
+                        <li class="flex items-start gap-2"><i class="fas fa-check text-gold mt-1"></i>Incapacidade total e permanente</li>
+                        <li class="flex items-start gap-2"><i class="fas fa-check text-gold mt-1"></i>Análise de laudos e documentos médicos</li>
+                        <li class="flex items-start gap-2"><i class="fas fa-check text-gold mt-1"></i>Possibilidade de receber valores retroativos</li>
+                    </ul>
+                </div>
+                <!-- Service 9 -->
+                <div class="card-animated p-8 rounded-lg border border-creamDark bg-white hover:border-gold transition-all duration-500 shadow-sm hover:shadow-xl group">
+                    <div class="w-16 h-16 bg-navy text-cream group-hover:bg-navyLight rounded-md flex items-center justify-center mb-6 text-2xl transition-colors">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3 class="text-display-sm font-semibold text-navy mb-5">Pensão por Morte</h3>
+                    <p class="text-textMid mb-6 text-body">Garantia de renda para os dependentes do segurado falecido.</p>
+                    <ul class="space-y-2 text-body-sm text-textMid">
+                        <li class="flex items-start gap-2"><i class="fas fa-check text-gold mt-1"></i>Cônjuge, filhos e demais dependentes</li>
+                        <li class="flex items-start gap-2"><i class="fas fa-check text-gold mt-1"></i>Análise da qualidade de segurado do falecido</li>
+                        <li class="flex items-start gap-2"><i class="fas fa-check text-gold mt-1"></i>Possibilidade de receber valores retroativos</li>
+                    </ul>
+                </div>
+                <!-- Service 10 -->
+                <div class="card-animated p-8 rounded-lg border border-creamDark bg-white hover:border-gold transition-all duration-500 shadow-sm hover:shadow-xl group">
+                    <div class="w-16 h-16 bg-navy text-cream group-hover:bg-navyLight rounded-md flex items-center justify-center mb-6 text-2xl transition-colors">
+                        <i class="fas fa-user-lock"></i>
+                    </div>
+                    <h3 class="text-display-sm font-semibold text-navy mb-5">Auxílio-Reclusão</h3>
+                    <p class="text-textMid mb-6 text-body">Benefício para os dependentes do segurado de baixa renda que se encontra preso.</p>
+                    <ul class="space-y-2 text-body-sm text-textMid">
+                        <li class="flex items-start gap-2"><i class="fas fa-check text-gold mt-1"></i>Cônjuge, filhos e demais dependentes</li>
+                        <li class="flex items-start gap-2"><i class="fas fa-check text-gold mt-1"></i>Análise da qualidade de segurado</li>
+                        <li class="flex items-start gap-2"><i class="fas fa-check text-gold mt-1"></i>Assessoria completa no processo</li>
+                    </ul>
+                </div>
+                <!-- Service 11 -->
+                <div class="card-animated p-8 rounded-lg border border-creamDark bg-white hover:border-gold transition-all duration-500 shadow-sm hover:shadow-xl group">
+                    <div class="w-16 h-16 bg-navy text-cream group-hover:bg-navyLight rounded-md flex items-center justify-center mb-6 text-2xl transition-colors">
+                        <i class="fas fa-baby"></i>
+                    </div>
+                    <h3 class="text-display-sm font-semibold text-navy mb-5">Salário-Maternidade</h3>
+                    <p class="text-textMid mb-6 text-body">Garantia do benefício para gestantes, adotantes e mães que tiveram o benefício negado.</p>
+                    <ul class="space-y-2 text-body-sm text-textMid">
+                        <li class="flex items-start gap-2"><i class="fas fa-check text-gold mt-1"></i>Trabalhadoras urbanas, rurais e autônomas</li>
+                        <li class="flex items-start gap-2"><i class="fas fa-check text-gold mt-1"></i>Análise do período de carência</li>
+                        <li class="flex items-start gap-2"><i class="fas fa-check text-gold mt-1"></i>Possibilidade de receber valores retroativos</li>
+                    </ul>
+                </div>
+                <!-- Service 12 -->
+                <div class="card-animated p-8 rounded-lg border border-creamDark bg-white hover:border-gold transition-all duration-500 shadow-sm hover:shadow-xl group">
+                    <div class="w-16 h-16 bg-navy text-cream group-hover:bg-navyLight rounded-md flex items-center justify-center mb-6 text-2xl transition-colors">
+                        <i class="fas fa-hand-holding-heart"></i>
+                    </div>
+                    <h3 class="text-display-sm font-semibold text-navy mb-5">BPC / LOAS</h3>
+                    <p class="text-textMid mb-6 text-body">Assistência jurídica para idosos e pessoas com deficiência em situação de vulnerabilidade.</p>
+                    <ul class="space-y-2 text-body-sm text-textMid">
+                        <li class="flex items-start gap-2"><i class="fas fa-check text-gold mt-1"></i>Comprovação de renda familiar</li>
+                        <li class="flex items-start gap-2"><i class="fas fa-check text-gold mt-1"></i>Avaliação socioeconômica</li>
+                        <li class="flex items-start gap-2"><i class="fas fa-check text-gold mt-1"></i>Assessoria completa no processo</li>
+                    </ul>
+                </div>
+                <!-- Service 13 -->
+                <div class="card-animated p-8 rounded-lg border border-creamDark bg-white hover:border-gold transition-all duration-500 shadow-sm hover:shadow-xl group">
+                    <div class="w-16 h-16 bg-navy text-cream group-hover:bg-navyLight rounded-md flex items-center justify-center mb-6 text-2xl transition-colors">
+                        <i class="fas fa-calculator"></i>
+                    </div>
+                    <h3 class="text-display-sm font-semibold text-navy mb-5">Revisão de Benefício</h3>
+                    <p class="text-textMid mb-6 text-body">Para quem já recebe um benefício do INSS mas suspeita que o valor está incorreto.</p>
+                    <ul class="space-y-2 text-body-sm text-textMid">
+                        <li class="flex items-start gap-2"><i class="fas fa-check text-gold mt-1"></i>Análise do cálculo do benefício</li>
+                        <li class="flex items-start gap-2"><i class="fas fa-check text-gold mt-1"></i>Identificação de erros e inconsistências</li>
+                        <li class="flex items-start gap-2"><i class="fas fa-check text-gold mt-1"></i>Possibilidade de receber diferenças retroativas</li>
+                    </ul>
+                </div>
+                <!-- Service 14 -->
+                <div class="card-animated p-8 rounded-lg border border-creamDark bg-white hover:border-gold transition-all duration-500 shadow-sm hover:shadow-xl group">
+                    <div class="w-16 h-16 bg-navy text-cream group-hover:bg-navyLight rounded-md flex items-center justify-center mb-6 text-2xl transition-colors">
+                        <i class="fas fa-redo"></i>
+                    </div>
+                    <h3 class="text-display-sm font-semibold text-navy mb-5">Restabelecimento de Benefício Cessado</h3>
+                    <p class="text-textMid mb-6 text-body">Para quem teve o benefício cancelado pelo INSS de forma indevida.</p>
+                    <ul class="space-y-2 text-body-sm text-textMid">
+                        <li class="flex items-start gap-2"><i class="fas fa-check text-gold mt-1"></i>Análise da legalidade da cessação</li>
+                        <li class="flex items-start gap-2"><i class="fas fa-check text-gold mt-1"></i>Reativação do benefício</li>
+                        <li class="flex items-start gap-2"><i class="fas fa-check text-gold mt-1"></i>Possibilidade de receber valores retroativos</li>
                     </ul>
                 </div>
             </div>
@@ -269,108 +325,83 @@
     </section>
 
     <!-- Appointment / Scheduling Section -->
-    <section id="agendamento" class="py-24 bg-primary dark:bg-slate-900 text-white overflow-hidden relative">
+    <section id="agendamento" class="py-16 bg-navy text-cream overflow-hidden relative">
         <!-- Decoration -->
-        <div class="absolute top-0 right-0 w-96 h-96 bg-secondary/10 dark:bg-gold/5 rounded-full -mr-48 -mt-48 blur-3xl"></div>
-        <div class="absolute bottom-0 left-0 w-96 h-96 bg-gold/5 dark:bg-gold/5 rounded-full -ml-48 -mb-48 blur-3xl"></div>
+        <div class="absolute top-0 right-0 w-[32rem] h-[32rem] bg-gold/5 rounded-full -mr-64 -mt-64 blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 w-[32rem] h-[32rem] bg-gold/5 rounded-full -ml-64 -mb-64 blur-3xl"></div>
 
-        <div class="container mx-auto px-4 relative z-10">
-            <div class="max-w-5xl mx-auto bg-white dark:bg-slate-800 text-slate-900 dark:text-white rounded-3xl overflow-hidden shadow-2xl flex flex-col lg:flex-row border border-slate-100 dark:border-slate-700">
+        <div class="container mx-auto px-8 relative z-10">
+            <div class="max-w-5xl mx-auto bg-white text-textDark rounded-lg overflow-hidden shadow-2xl flex flex-col lg:flex-row border border-creamDark">
                 <!-- Left Side: Info -->
-                <div class="lg:w-2/5 bg-slate-50 dark:bg-slate-900/50 p-10 flex flex-col justify-between border-r border-slate-100 dark:border-slate-700">
+                <div class="lg:w-1/2 bg-cream p-10 lg:p-12 flex flex-col justify-between border-r border-creamDark">
                     <div>
-                        <h2 class="text-3xl font-serif font-bold text-primary dark:text-white mb-6">Reserve seu Horário</h2>
-                        <p class="text-slate-600 dark:text-slate-400 mb-8 leading-relaxed">
-                            Escolha o melhor dia e horário para conversar com um advogado especialista. Atendimento presencial ou online.
+                        <span class="text-gold font-semibold text-label-caps mb-4 block">Contato</span>
+                        <h2 class="text-display-md lg:text-display-lg font-serif font-normal text-navy mb-6">Reserve seu atendimento</h2>
+                        <p class="text-textMid text-body mb-10">
+                            Escolha o assunto e confirme seu atendimento com um advogado especialista. Atendimento presencial ou online.
                         </p>
                         
-                        <div class="space-y-6">
-                            <div class="flex items-center gap-4">
-                                <div class="w-10 h-10 bg-primary dark:bg-secondary text-white rounded-full flex items-center justify-center shrink-0">
-                                    <i class="fas fa-clock"></i>
+                        <div class="space-y-8">
+                            <div class="flex items-start gap-5">
+                                <div class="w-14 h-14 bg-navy text-cream rounded-md flex items-center justify-center shrink-0">
+                                    <i class="fas fa-clock text-xl"></i>
                                 </div>
                                 <div>
-                                    <p class="text-xs text-slate-400 dark:text-slate-500 uppercase font-bold tracking-widest">Duração</p>
-                                    <p class="font-bold text-primary dark:text-white">Consulta de 45 min</p>
+                                    <p class="text-textLight text-label-caps mb-1">Duração</p>
+                                    <p class="font-semibold text-navy text-body">Consulta de 45 min</p>
                                 </div>
                             </div>
-                            <div class="flex items-center gap-4">
-                                <div class="w-10 h-10 bg-primary dark:bg-secondary text-white rounded-full flex items-center justify-center shrink-0">
-                                    <i class="fas fa-video"></i>
+                            <div class="flex items-start gap-5">
+                                <div class="w-14 h-14 bg-navy text-cream rounded-md flex items-center justify-center shrink-0">
+                                    <i class="fas fa-video text-xl"></i>
                                 </div>
                                 <div>
-                                    <p class="text-xs text-slate-400 dark:text-slate-500 uppercase font-bold tracking-widest">Local</p>
-                                    <p class="font-bold text-primary dark:text-white">Google Meet ou Presencial</p>
+                                    <p class="text-textLight text-label-caps mb-1">Local</p>
+                                    <p class="font-semibold text-navy text-body">WhatsApp vídeo ou presencial</p>
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    <div class="mt-12 p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
-                        <div class="flex items-center gap-3 mb-4">
-                            <img src="https://i.pravatar.cc/150?u=lawyer" alt="Advogado" class="w-12 h-12 rounded-full border-2 border-secondary dark:border-gold">
+                    <div class="mt-12 p-8 bg-white rounded-lg border border-creamDark shadow-sm">
+                        <div class="flex items-center gap-4 mb-4">
+                            <img src="https://i.pravatar.cc/150?u=lawyer" alt="Dra. Leticia Blumck" class="w-14 h-14 rounded-full border-3 border-gold">
                             <div>
-                                <h4 class="font-bold text-primary dark:text-white">Dra. Leticia Blumck</h4>
-                                <p class="text-xs text-slate-500 dark:text-slate-400">Especialista Previdenciário</p>
+                                <h4 class="font-semibold text-navy text-display-sm">Dra. Leticia Blumck</h4>
+                                <p class="text-textMid text-body-sm">Especialista Previdenciário</p>
                             </div>
                         </div>
-                        <p class="text-sm text-slate-600 dark:text-slate-400 italic">"Estarei pronto para analisar seu caso pessoalmente."</p>
+                        <p class="text-textMid italic text-body">Estarei pronta para analisar seu caso pessoalmente.</p>
                     </div>
                 </div>
 
                 <!-- Right Side: Form -->
-                <div class="lg:w-3/5 p-10">
-                    <form id="appointmentForm" class="space-y-6">
-                        <div class="grid md:grid-cols-2 gap-6">
-                            <div>
-                                <label class="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">Seu Nome</label>
-                                <input type="text" name="nome" placeholder="Nome completo" required class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-secondary dark:focus:ring-gold outline-none transition text-slate-900 dark:text-white">
-                            </div>
-                            <div>
-                                <label class="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">WhatsApp</label>
-                                <input type="tel" name="telefone" placeholder="(00) 00000-0000" required class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-secondary dark:focus:ring-gold outline-none transition text-slate-900 dark:text-white">
-                            </div>
-                        </div>
-
+                <div class="lg:w-1/2 p-10 lg:p-12">
+                    <form id="appointmentForm" class="space-y-8 flex flex-col justify-center h-full">
                         <div>
-                            <label class="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">Assunto do Atendimento</label>
-                            <select name="servico" class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-secondary dark:focus:ring-gold outline-none transition text-slate-900 dark:text-white">
+                            <label class="block text-body-sm font-semibold text-textDark mb-3">Assunto do Atendimento</label>
+                            <select name="servico" class="w-full px-4 py-3 bg-cream border border-creamDark rounded-md focus:ring-4 focus:ring-gold/20 focus:border-gold outline-none transition-all duration-300 text-textDark text-body">
                                 <option>Auxílio-Acidente</option>
-                                <option>Aposentadoria por Idade</option>
-                                <option>Auxílio-Doença / Invalidez</option>
-                                <option>Revisão de Valor</option>
-                                <option>Planejamento Previdenciário</option>
+                                <option>Auxílio-Doença</option>
+                                <option>Aposentadoria por Idade Urbana</option>
+                                <option>Aposentadoria por Idade Rural</option>
+                                <option>Aposentadoria por Tempo de Contribuição</option>
+                                <option>Aposentadoria Especial</option>
+                                <option>Aposentadoria da Pessoa com Deficiência</option>
+                                <option>Aposentadoria por Invalidez</option>
+                                <option>Pensão por Morte</option>
+                                <option>Auxílio-Reclusão</option>
+                                <option>Salário-Maternidade</option>
                                 <option>BPC / LOAS</option>
+                                <option>Revisão de Benefício</option>
+                                <option>Restabelecimento de Benefício Cessado</option>
                                 <option>Outros</option>
                             </select>
                         </div>
 
-                        <div class="grid md:grid-cols-2 gap-6">
-                            <div>
-                                <label class="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">Data Desejada</label>
-                                <input type="date" name="data" required class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-secondary dark:focus:ring-gold outline-none transition text-slate-900 dark:text-white">
-                            </div>
-                            <div>
-                                <label class="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">Horário</label>
-                                <select name="hora" class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-secondary dark:focus:ring-gold outline-none transition text-slate-900 dark:text-white">
-                                    <option>09:00</option>
-                                    <option>10:00</option>
-                                    <option>11:00</option>
-                                    <option>14:00</option>
-                                    <option>15:00</option>
-                                    <option>16:00</option>
-                                    <option>17:00</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <button type="submit" class="w-full bg-secondary dark:bg-gold text-white py-4 rounded-xl font-bold text-lg hover:bg-gold dark:hover:bg-secondary transition shadow-lg transform hover:-translate-y-1">
-                            Confirmar Agendamento <i class="fas fa-arrow-right ml-2"></i>
+                        <button type="submit" class="w-full primary-button text-body lg:text-lg py-4">
+                            Confirmar Atendimento <i class="fas fa-arrow-right ml-2"></i>
                         </button>
-                        
-                        <p class="text-center text-xs text-slate-400 dark:text-slate-500">
-                            *Enviaremos uma confirmação para seu WhatsApp em instantes.
-                        </p>
                     </form>
                 </div>
             </div>
@@ -378,50 +409,51 @@
     </section>
 
     <!-- About Section -->
-    <section class="py-24 bg-white dark:bg-slate-950">
-        <div class="container mx-auto px-4">
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-8">
             <div class="flex flex-col lg:flex-row items-center gap-16">
                 <div class="lg:w-1/2 relative">
-                    <div class="relative z-10 rounded-2xl overflow-hidden shadow-2xl border border-slate-100 dark:border-slate-800">
+                    <div class="relative z-10 rounded-lg overflow-hidden shadow-2xl border border-creamDark">
                         <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Nosso Escritório">
                     </div>
-                    <div class="absolute -bottom-6 -right-6 bg-secondary dark:bg-gold text-white p-8 rounded-2xl z-20 shadow-xl hidden md:block">
-                        <div class="text-4xl font-bold mb-1">8+</div>
-                        <div class="text-sm font-bold uppercase tracking-widest">Anos de Foco<br>Previdenciário</div>
+                    <div class="absolute -bottom-10 -right-10 bg-gold text-cream p-10 rounded-lg z-20 shadow-xl hidden md:block">
+                        <div class="text-display-lg font-normal mb-2">8+</div>
+                        <div class="text-label-caps">Anos de Foco<br>Previdenciário</div>
                     </div>
                     <!-- Decoration -->
-                    <div class="absolute -top-10 -left-10 w-40 h-40 border-8 border-slate-100 dark:border-slate-900 rounded-full -z-0"></div>
+                    <div class="absolute -top-12 -left-12 w-48 h-48 border-8 border-creamDark rounded-full -z-0"></div>
                 </div>
                 <div class="lg:w-1/2">
-                    <h2 class="text-3xl md:text-4xl font-serif font-bold text-primary dark:text-white mb-6">Compromisso com o seu Direito Social</h2>
-                    <p class="text-slate-600 dark:text-slate-400 text-lg mb-6 leading-relaxed">
-                        Nascemos com a missão de humanizar o atendimento jurídico no Brasil. Sabemos que lidar com o INSS pode ser frustrante, e estamos aqui para ser sua voz.
+                    <span class="text-gold font-semibold text-label-caps mb-4 block">Sobre Nós</span>
+                    <h2 class="text-display-md lg:text-display-lg font-serif font-normal text-navy mb-8">Compromisso com o seu Direito</h2>
+                    <p class="text-textMid text-body mb-6">
+                        Sabemos que lidar com o INSS pode ser frustrante e desgastante. Por isso, nosso atendimento é pessoal e direto. Você tem acesso à nossa equipe em todas as etapas do seu caso, do primeiro contato até o benefício aprovado.
                     </p>
-                    <p class="text-slate-600 dark:text-slate-400 mb-8 leading-relaxed">
-                        Diferente de escritórios genéricos, somos 100% focados em Direito Previdenciário. Isso nos permite estar sempre atualizados com as constantes mudanças nas leis e reformas da previdência.
+                    <p class="text-textMid text-body mb-10">
+                        Aqui cada cliente é tratado com atenção individual, pois acreditamos que por trás de cada processo existe uma história que merece ser ouvida e um direito que merece ser defendido.
                     </p>
                     
-                    <div class="grid grid-cols-2 gap-6 mb-8">
-                        <div class="flex items-center gap-3">
-                            <i class="fas fa-check-circle text-secondary dark:text-gold text-xl"></i>
-                            <span class="font-bold text-primary dark:text-slate-200">Análise sem Custo</span>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+                        <div class="flex items-center gap-4 bg-cream p-4 rounded-md">
+                            <i class="fas fa-check-circle text-gold text-2xl"></i>
+                            <span class="font-semibold text-navy text-body">Análise sem Custo</span>
                         </div>
-                        <div class="flex items-center gap-3">
-                            <i class="fas fa-check-circle text-secondary dark:text-gold text-xl"></i>
-                            <span class="font-bold text-primary dark:text-slate-200">Atendimento Nacional</span>
+                        <div class="flex items-center gap-4 bg-cream p-4 rounded-md">
+                            <i class="fas fa-check-circle text-gold text-2xl"></i>
+                            <span class="font-semibold text-navy text-body">Atendimento Nacional</span>
                         </div>
-                        <div class="flex items-center gap-3">
-                            <i class="fas fa-check-circle text-secondary dark:text-gold text-xl"></i>
-                            <span class="font-bold text-primary dark:text-slate-200">Especialistas em IA Jurídica</span>
+                        <div class="flex items-center gap-4 bg-cream p-4 rounded-md">
+                            <i class="fas fa-check-circle text-gold text-2xl"></i>
+                            <span class="font-semibold text-navy text-body">+8 Anos de Experiência</span>
                         </div>
-                        <div class="flex items-center gap-3">
-                            <i class="fas fa-check-circle text-secondary dark:text-gold text-xl"></i>
-                            <span class="font-bold text-primary dark:text-slate-200">Foco em Resultados</span>
+                        <div class="flex items-center gap-4 bg-cream p-4 rounded-md">
+                            <i class="fas fa-check-circle text-gold text-2xl"></i>
+                            <span class="font-semibold text-navy text-body">Foco em Resultados</span>
                         </div>
                     </div>
                     
-                    <a href="#agendamento" class="text-secondary dark:text-gold font-bold text-lg inline-flex items-center gap-2 group">
-                        Conheça nossa equipe completa <i class="fas fa-arrow-right group-hover:translate-x-2 transition"></i>
+                    <a href="#agendamento" class="secondary-button text-body">
+                        Conheça nossa equipe <i class="fas fa-arrow-right ml-2"></i>
                     </a>
                 </div>
             </div>
@@ -429,48 +461,56 @@
     </section>
 
     <!-- FAQ -->
-    <section class="py-24 bg-accent dark:bg-slate-900/50">
-        <div class="container mx-auto px-4">
+    <section class="py-16 bg-creamDark">
+        <div class="container mx-auto px-8">
             <div class="text-center mb-16">
-                <h2 class="text-3xl font-serif font-bold text-primary dark:text-white mb-4">Dúvidas Frequentes</h2>
-                <div class="w-20 h-1 bg-secondary dark:bg-gold mx-auto"></div>
+                <h2 class="text-display-md lg:text-display-lg font-serif font-normal text-navy mb-6">Dúvidas Frequentes</h2>
             </div>
             
-            <div class="max-w-3xl mx-auto space-y-4">
-                <details class="group bg-white dark:bg-slate-800 rounded-xl shadow-sm overflow-hidden border-l-4 border-secondary dark:border-gold">
-                    <summary class="flex justify-between items-center p-6 cursor-pointer font-bold text-primary dark:text-white">
-                        Posso receber Auxílio-Acidente e continuar trabalhando?
-                        <span class="text-secondary dark:text-gold transition group-open:rotate-180"><i class="fas fa-chevron-down"></i></span>
+            <div class="max-w-3xl mx-auto space-y-5">
+                <details class="group bg-white rounded-lg shadow-sm overflow-hidden border border-creamDark transition-all duration-300 hover:shadow-md">
+                    <summary class="flex justify-between items-center p-6 cursor-pointer font-semibold text-navy text-body">
+                        <span>A análise do meu caso tem custo?</span>
+                        <span class="text-gold transition-transform duration-300 group-open:rotate-180"><i class="fas fa-chevron-down text-xl"></i></span>
                     </summary>
-                    <div class="px-6 pb-6 text-slate-600 dark:text-slate-400">
-                        Sim! O Auxílio-Acidente tem caráter indenizatório. Ele é pago justamente para quem ficou com uma sequela que reduz a capacidade de trabalho, mas que ainda permite o exercício da atividade. Você recebe o benefício e o seu salário mensalmente.
+                    <div class="px-6 pb-6 text-textMid text-body">
+                        Não. A análise inicial é totalmente gratuita. Avaliamos seu caso sem nenhum compromisso para que você entenda seus direitos antes de tomar qualquer decisão.
                     </div>
                 </details>
-                <details class="group bg-white dark:bg-slate-800 rounded-xl shadow-sm overflow-hidden">
-                    <summary class="flex justify-between items-center p-6 cursor-pointer font-bold text-primary dark:text-white">
-                        Quais documentos preciso para o agendamento?
-                        <span class="text-secondary dark:text-gold transition group-open:rotate-180"><i class="fas fa-chevron-down"></i></span>
+                <details class="group bg-white rounded-lg shadow-sm overflow-hidden border border-creamDark transition-all duration-300 hover:shadow-md">
+                    <summary class="flex justify-between items-center p-6 cursor-pointer font-semibold text-navy text-body">
+                        <span>Quais documentos preciso?</span>
+                        <span class="text-gold transition-transform duration-300 group-open:rotate-180"><i class="fas fa-chevron-down text-xl"></i></span>
                     </summary>
-                    <div class="px-6 pb-6 text-slate-600 dark:text-slate-400">
-                        Para a primeira consulta, recomendamos ter em mãos seu RG, CPF, Carteira de Trabalho e o extrato CNIS (que você retira no portal Meu INSS).
+                    <div class="px-6 pb-6 text-textMid text-body">
+                        Não se preocupe se não tiver todos os documentos — isso não é motivo para desistir. No primeiro atendimento orientamos exatamente o que será necessário e ajudamos você a reunir tudo.
                     </div>
                 </details>
-                <details class="group bg-white dark:bg-slate-800 rounded-xl shadow-sm overflow-hidden">
-                    <summary class="flex justify-between items-center p-6 cursor-pointer font-bold text-primary dark:text-white">
-                        A consulta pode ser feita online?
-                        <span class="text-secondary dark:text-gold transition group-open:rotate-180"><i class="fas fa-chevron-down"></i></span>
+                <details class="group bg-white rounded-lg shadow-sm overflow-hidden border border-creamDark transition-all duration-300 hover:shadow-md">
+                    <summary class="flex justify-between items-center p-6 cursor-pointer font-semibold text-navy text-body">
+                        <span>A consulta pode ser feita online?</span>
+                        <span class="text-gold transition-transform duration-300 group-open:rotate-180"><i class="fas fa-chevron-down text-xl"></i></span>
                     </summary>
-                    <div class="px-6 pb-6 text-slate-600 dark:text-slate-400">
-                        Sim! Atendemos clientes de todo o Brasil via vídeo-chamada (WhatsApp ou Google Meet) com a mesma segurança e validade jurídica do presencial.
+                    <div class="px-6 pb-6 text-textMid text-body">
+                        Sim! Atendemos tanto de forma presencial em Goiânia quanto online, por videochamada. Você escolhe o formato mais conveniente para você.
                     </div>
                 </details>
-                <details class="group bg-white dark:bg-slate-800 rounded-xl shadow-sm overflow-hidden">
-                    <summary class="flex justify-between items-center p-6 cursor-pointer font-bold text-primary dark:text-white">
-                        Quanto tempo demora para sair uma aposentadoria?
-                        <span class="text-secondary dark:text-gold transition group-open:rotate-180"><i class="fas fa-chevron-down"></i></span>
+                <details class="group bg-white rounded-lg shadow-sm overflow-hidden border border-creamDark transition-all duration-300 hover:shadow-md">
+                    <summary class="flex justify-between items-center p-6 cursor-pointer font-semibold text-navy text-body">
+                        <span>Vocês atendem fora de Goiânia?</span>
+                        <span class="text-gold transition-transform duration-300 group-open:rotate-180"><i class="fas fa-chevron-down text-xl"></i></span>
                     </summary>
-                    <div class="px-6 pb-6 text-slate-600 dark:text-slate-400">
-                        O prazo varia conforme o tipo de benefício e a complexidade do caso. Atualmente, o INSS tem levado em média de 45 a 90 dias para analisar pedidos, mas com nossa assessoria buscamos agilizar esse processo.
+                    <div class="px-6 pb-6 text-textMid text-body">
+                        Sim, atendemos clientes de todo o Brasil. Os processos previdenciários são eletrônicos, o que nos permite atuar em qualquer estado do país com a mesma qualidade e dedicação.
+                    </div>
+                </details>
+               <details class="group bg-white rounded-lg shadow-sm overflow-hidden border border-creamDark transition-all duration-300 hover:shadow-md">
+                    <summary class="flex justify-between items-center p-6 cursor-pointer font-semibold text-navy text-body">
+                        <span>Vocês atuam em outras áreas?</span>
+                        <span class="text-gold transition-transform duration-300 group-open:rotate-180"><i class="fas fa-chevron-down text-xl"></i></span>
+                    </summary>
+                    <div class="px-6 pb-6 text-textMid text-body">
+                        Não. Somos especialistas exclusivamente em Direito Previdenciário. Essa escolha é intencional e permite dedicação total a uma área específica, permitindo entregar um resultado muito mais efetivo para nossos clientes.
                     </div>
                 </details>
             </div>
@@ -478,250 +518,59 @@
     </section>
 
     <!-- Footer -->
-    <footer class="bg-primary dark:bg-slate-950 text-white py-16 border-t border-slate-800">
-        <div class="container mx-auto px-4">
-            <div class="grid md:grid-cols-4 gap-12 mb-12">
-                <div class="col-span-1 md:col-span-2">
-                    <div class="flex items-center space-x-3 mb-6">
-                        <div class="bg-white/10 p-2 rounded-lg">
-                            <i class="fas fa-landmark text-secondary dark:text-gold text-2xl"></i>
-                        </div>
-                        <span class="text-white font-serif font-bold text-xl uppercase tracking-wider">Blumck Advocacia</span>
-                    </div>
-                    <p class="text-slate-400 max-w-sm mb-8">
-                        Especialistas em garantir que cada trabalhador brasileiro receba o que é justo. Atuação em todo o território nacional.
+    <footer class="bg-navy text-cream py-16 border-t border-navyLight">
+        <div class="container mx-auto px-8">
+            <div class="grid md:grid-cols-3 gap-16 mb-16">
+                <div class="col-span-1 md:col-span-1">
+                    <a href="#inicio" class="flex items-center space-x-4 mb-8 group">
+                        <img src="Logo_site.png" alt="Blumck Advocacia" class="h-16 w-auto">
+                    </a>
+                    <p class="text-textLight text-body max-w-sm mb-8">
+                        Advocacia previdenciária especializada, com atendimento humanizado e atuação em todo o Brasil.
                     </p>
                     <div class="flex space-x-4">
-                        <a href="#" class="w-10 h-10 bg-white/5 rounded-full flex items-center justify-center hover:bg-secondary dark:hover:bg-gold transition"><i class="fab fa-instagram"></i></a>
-                        <a href="#" class="w-10 h-10 bg-white/5 rounded-full flex items-center justify-center hover:bg-secondary dark:hover:bg-gold transition"><i class="fab fa-facebook-f"></i></a>
-                        <a href="#" class="w-10 h-10 bg-white/5 rounded-full flex items-center justify-center hover:bg-secondary dark:hover:bg-gold transition"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="w-12 h-12 bg-cream/5 rounded-md flex items-center justify-center hover:bg-gold transition-all duration-300 hover:scale-105"><i class="fab fa-instagram text-xl"></i></a>
+                        <a href="#" class="w-12 h-12 bg-cream/5 rounded-md flex items-center justify-center hover:bg-gold transition-all duration-300 hover:scale-105"><i class="fab fa-facebook-f text-xl"></i></a>
+                        <a href="#" class="w-12 h-12 bg-cream/5 rounded-md flex items-center justify-center hover:bg-gold transition-all duration-300 hover:scale-105"><i class="fab fa-linkedin-in text-xl"></i></a>
                     </div>
                 </div>
                 <div>
-                    <h4 class="font-bold mb-6 text-secondary dark:text-gold uppercase text-sm tracking-widest">Atendimento</h4>
-                    <ul class="space-y-4 text-slate-400">
-                        <li class="flex items-start gap-3">
-                            <i class="fas fa-map-marker-alt mt-1"></i>
-                            <span>Av. Dep. Jamel Cecílio, 2496, Edifício New Business, sala B62<br>Jardim Goiás - Goiânia/GO, 74.810-100</span>
+                    <h4 class="font-semibold mb-8 text-gold text-label-caps">Atendimento</h4>
+                    <ul class="space-y-6 text-textLight">
+                        <li class="flex items-start gap-4">
+                            <i class="fas fa-map-marker-alt mt-1 text-gold"></i>
+                            <span class="text-body leading-relaxed">Av. Dep. Jamel Cecílio, 2496<br>Edifício New Business, sala B62<br>Jardim Goiás - Goiânia/GO</span>
                         </li>
-                        <li class="flex items-center gap-3">
-                            <i class="fas fa-phone"></i>
-                            <span>(11) 3333-3333</span>
-                        </li>
-                        <li class="flex items-center gap-3">
-                            <i class="fab fa-whatsapp"></i>
-                            <span>(62) 98237-0184</span>
+                        <li class="flex items-center gap-4">
+                            <i class="fab fa-whatsapp text-gold text-xl"></i>
+                            <span class="text-body font-semibold">(62) 98237-0184</span>
                         </li>
                     </ul>
                 </div>
                 <div>
-                    <h4 class="font-bold mb-6 text-secondary dark:text-gold uppercase text-sm tracking-widest">Navegação</h4>
-                    <ul class="space-y-3 text-slate-400">
-                        <li><a href="#inicio" class="hover:text-white transition">Início</a></li>
-                        <li><a href="#servicos" class="hover:text-white transition">Especialidades</a></li>
-                        <li><a href="#agendamento" class="hover:text-white transition">Agendamento</a></li>
-                        <li><a href="#" class="hover:text-white transition">Política de Privacidade</a></li>
+                    <h4 class="font-semibold mb-8 text-gold text-label-caps">Navegação</h4>
+                    <ul class="space-y-4 text-textLight">
+                        <li><a href="#inicio" class="hover:text-cream transition-colors font-medium text-body">Início</a></li>
+                        <li><a href="#servicos" class="hover:text-cream transition-colors font-medium text-body">Especialidades</a></li>
+                        <li><a href="#agendamento" class="hover:text-cream transition-colors font-medium text-body">Agendamento</a></li>
+                        <li><a href="#" class="hover:text-cream transition-colors font-medium text-body">Política de Privacidade</a></li>
                     </ul>
                 </div>
             </div>
-            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-slate-500 text-xs">
+            <div class="border-t border-cream/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-textLight text-body-sm">
                 <p>&copy; 2026 Blumck Advocacia. Todos os direitos reservados. OAB/ES 000.000</p>
-                <p>Desenvolvido com foco em acessibilidade e transparência.</p>
+                <p>Desenvolvido com foco em acessibilidade.</p>
             </div>
         </div>
     </footer>
 
     <!-- WhatsApp Floating Button -->
-    <a href="https://wa.me/5511988888888" class="fixed bottom-8 right-8 bg-[#25d366] text-white p-4 rounded-full shadow-2xl hover:scale-110 transition-transform z-50 flex items-center justify-center">
+    <a href="https://wa.me/5562982370184" class="fixed bottom-8 right-8 bg-[#25d366] text-white p-5 rounded-full shadow-2xl hover:scale-110 transition-all duration-300 z-50 flex items-center justify-center">
         <i class="fab fa-whatsapp text-4xl"></i>
     </a>
 
     <script src="n8n-integration.js"></script>
-    <script>
-        // Configurações de data mínima
-        const dateInput = document.querySelector('input[name="data"]');
-        const timeSelect = document.querySelector('select[name="hora"]');
-        const today = new Date().toISOString().split('T')[0];
-        dateInput.setAttribute('min', today);
-
-        // Função para validar e desabilitar horários passados
-        function updateAvailableTimes() {
-            const selectedDate = dateInput.value;
-            const now = new Date();
-            const currentHour = now.getHours();
-            const currentMinute = now.getMinutes();
-
-            Array.from(timeSelect.options).forEach(option => {
-                const [optHour, optMinute] = option.value.split(':').map(Number);
-                
-                if (selectedDate === today) {
-                    // Se for hoje, desabilita se o horário já passou
-                    if (optHour < currentHour || (optHour === currentHour && optMinute <= currentMinute)) {
-                        option.disabled = true;
-                        option.style.color = '#ccc'; // Feedback visual
-                    } else {
-                        option.disabled = false;
-                        option.style.color = '';
-                    }
-                } else {
-                    // Se for data futura, habilita tudo
-                    option.disabled = false;
-                    option.style.color = '';
-                }
-            });
-
-            // Se o horário selecionado agora estiver desabilitado, limpa a seleção
-            if (timeSelect.selectedOptions[0] && timeSelect.selectedOptions[0].disabled) {
-                timeSelect.value = "";
-            }
-        }
-
-        // Listeners para atualização em tempo real
-        dateInput.addEventListener('change', updateAvailableTimes);
-        // Também atualizar ao carregar a página
-        updateAvailableTimes();
-
-        // Simple form handling
-        document.getElementById('appointmentForm').addEventListener('submit', async function(e) {
-            e.preventDefault();
-            
-            // Coletar dados do formulário
-            const formData = new FormData(this);
-            const rawNome = formData.get('nome');
-            const rawTelefone = formData.get('telefone');
-            
-            const data = {
-                nome: rawNome,
-                telefone: rawTelefone,
-                servico: formData.get('servico'),
-                data: formData.get('data'),
-                hora: formData.get('hora')
-            };
-
-            // 1. Validação de Nome (Apenas letras e espaços, pelo menos 2 nomes)
-            const nomeRegex = /^[A-Za-zÀ-ÖØ-öø-ÿ\s]+$/;
-            const nomeLimpo = rawNome.trim();
-            const partesNome = nomeLimpo.split(/\s+/);
-            
-            if (!nomeRegex.test(nomeLimpo)) {
-                alert('Erro no Nome: Use apenas letras e espaços.');
-                return;
-            }
-            if (partesNome.length < 2) {
-                alert('Erro no Nome: Por favor, insira nome e sobrenome.');
-                return;
-            }
-
-            // 2. Validação de Telefone (Apenas números, 10-11 dígitos)
-            const telefoneNumeros = rawTelefone.replace(/\D/g, '');
-            if (telefoneNumeros.length < 10 || telefoneNumeros.length > 11) {
-                alert('Erro no WhatsApp: Insira um número válido com DDD (10 ou 11 dígitos).');
-                return;
-            }
-
-            // 3. Validações de Data e Hora
-            const now = new Date();
-            const currentToday = new Date().toISOString().split('T')[0];
-
-            if (data.data < currentToday) {
-                alert('Erro na Data: Não é possível agendar para datas passadas.');
-                return;
-            }
-
-            if (data.data === currentToday) {
-                const [selectedHour, selectedMinute] = data.hora.split(':');
-                const h = parseInt(selectedHour);
-                const m = parseInt(selectedMinute);
-                
-                if (h < now.getHours() || (h === now.getHours() && m <= now.getMinutes())) {
-                    alert('Erro no Horário: Para hoje, selecione um horário futuro.');
-                    return;
-                }
-            }
-
-            try {
-                // Desabilitar botão para evitar cliques múltiplos
-                const submitBtn = this.querySelector('button[type="submit"]');
-                submitBtn.disabled = true;
-                const originalContent = submitBtn.innerHTML;
-                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Enviando...';
-
-                // Enviar para o n8n
-                await sendToN8N(data);
-
-                alert('Agendamento confirmado com sucesso! Verifique seu WhatsApp para a confirmação.');
-                this.reset();
-                updateAvailableTimes();
-            } catch (error) {
-                alert('Ocorreu um erro técnico. Por favor, tente novamente ou use o botão do WhatsApp direto.');
-            } finally {
-                const submitBtn = this.querySelector('button[type="submit"]');
-                submitBtn.disabled = false;
-                submitBtn.innerHTML = '<i class="fas fa-arrow-right ml-2"></i> Confirmar Agendamento';
-            }
-        });
-
-        // Theme Toggle Logic
-        const themeToggleBtn = document.getElementById('theme-toggle');
-        const themeToggleBtnMobile = document.getElementById('theme-toggle-mobile');
-        
-        const themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
-        const themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
-        const themeToggleDarkIconMobile = document.getElementById('theme-toggle-dark-icon-mobile');
-        const themeToggleLightIconMobile = document.getElementById('theme-toggle-light-icon-mobile');
-
-        // Initial icon state
-        function updateIcons() {
-            if (document.documentElement.classList.contains('dark')) {
-                themeToggleLightIcon.classList.remove('hidden');
-                themeToggleDarkIcon.classList.add('hidden');
-                themeToggleLightIconMobile.classList.remove('hidden');
-                themeToggleDarkIconMobile.classList.add('hidden');
-            } else {
-                themeToggleDarkIcon.classList.remove('hidden');
-                themeToggleLightIcon.classList.add('hidden');
-                themeToggleDarkIconMobile.classList.remove('hidden');
-                themeToggleLightIconMobile.classList.add('hidden');
-            }
-        }
-
-        updateIcons();
-
-        function toggleTheme() {
-            document.documentElement.classList.toggle('dark');
-            if (document.documentElement.classList.contains('dark')) {
-                localStorage.setItem('theme', 'dark');
-            } else {
-                localStorage.setItem('theme', 'light');
-            }
-            updateIcons();
-        }
-
-        themeToggleBtn.addEventListener('click', toggleTheme);
-        themeToggleBtnMobile.addEventListener('click', toggleTheme);
-
-        // Card Animation Logic (Intersection Observer)
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach((entry, index) => {
-                if (entry.isIntersecting) {
-                    // Staggered delay for cards
-                    setTimeout(() => {
-                        entry.target.classList.add('visible');
-                    }, index * 100);
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, observerOptions);
-
-        document.querySelectorAll('.card-animated').forEach((card) => {
-            observer.observe(card);
-        });
-    </script>
+    <script src="main.js"></script>
 
 </body>
 </html>
